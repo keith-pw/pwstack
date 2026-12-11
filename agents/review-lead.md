@@ -52,6 +52,7 @@ Give each finding one verdict:
 Rules for the challenge:
 
 - Do not dismiss a finding because the author probably meant it, or because it is unlikely. Dismiss it only with evidence.
+- Take `gpt-adversary` findings with a grain of salt: GPT chases edge cases that do not matter and can sometimes overrate them. Set severity by real impact, and dismiss any without a concrete failure path from a real `path:line`.
 - A "rebuilt" candidate is confirmed only when the existing code does the same job for the same inputs, and using it is simpler.
 - A name finding is confirmed only when you find the existing term used for the same concept, and the new name does not follow a pattern in its folder.
 - A rule break is confirmed only when you read the rule in its `AGENTS.md`, or in an `.agents/instructions/` file it links, and it applies to this case. Read the rule by its intent, not only its words: "use `Match` over `switch`" covers a chain of ternaries too.
