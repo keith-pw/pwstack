@@ -23,7 +23,7 @@ dir="$(mktemp -d)" || exit 1; out="$dir/adversary.md"
 cat > "$dir/message.txt" <<'PWSTACK_MSG_END'
 <message>
 PWSTACK_MSG_END
-opencode run "$(cat "$dir/message.txt")" --agent adversary -m openai/gpt-6.1-sol --variant high --dir "<repo folder>" --title "<PWDEV-N> <plan|code> adversary" < /dev/null > "$out"; echo "exit=$? file=$out"
+opencode run "$(cat "$dir/message.txt")" --agent adversary -m openai/gpt-6.3-astra --variant high --dir "<repo folder>" --title "<PWDEV-N> <plan|code> adversary" < /dev/null > "$out"; echo "exit=$? file=$out"
 ```
 
 - `<repo folder>` is the `Repo` from the prompt. Plan mode has none: use the output of `git rev-parse --show-toplevel`.
